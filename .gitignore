@@ -1,0 +1,28 @@
+# Cadence / sim artifacts
+sim/
+xcelium.d/
+*.shm/
+waves.shm/
+*.vcd
+*.log
+*.log*
+genus.cmd*
+.rs_*
+
+# Proprietary / lab-only
+*.lib
+fast_vdd1v0_basicCells_hvt.lib
+
+# Publicação gradual (só local)
+.publish-state
+
+# Sim local
+xrun.history
+
+# Editor
+.cursor/
+.claude/
+
+# Never publish
+Prova_ArthurPintoBezerra/
+docs/
