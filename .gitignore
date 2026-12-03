@@ -1,3 +1,13 @@
+# Scripts e artefatos de ferramenta (não publicar)
+run.sh
+script_genus.tcl
+*_mapped.sv
+*.sdf
+
+# Fora do portfólio público
+synthesis/
+formal/
+
 # Cadence / sim artifacts
 sim/
 xcelium.d/

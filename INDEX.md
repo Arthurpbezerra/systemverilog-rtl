@@ -1,6 +1,6 @@
 # Índice dos exercícios
 
-Simule na sua máquina: cada pasta HDL tem `run.sh` (`xrun -64bit -sv -exit ...`). O testbench imprime `RESULTADO: OK` quando os cheques fecham. Padrões de código em `templates/COLINHA.md`.
+O testbench imprime `RESULTADO: OK` quando os cheques fecham. Padrões de código em `templates/COLINHA.md`. Os módulos foram simulados no laboratório; os scripts da ferramenta não entram neste repositório.
 
 As aulas 01 a 03 são só README em `theory/` (contas e análise CMOS). A partir da aula 04 o que se entrega é HDL nas pastas abaixo.
 

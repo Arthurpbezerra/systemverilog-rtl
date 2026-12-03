@@ -14,12 +14,10 @@ Sem PDFs de aula, material do professor, provas ou bibliotecas Cadence/GPDK.
 | `protocols/` | UART (codificador/decodificador), decodificador I2C, sinaleira parametrizada |
 | `theory/` | Exercícios só com README (bases, CMOS, contas) |
 | `templates/` | Padrões SV e testbench (ex-`colinha/`) |
-| `synthesis/` | Netlist mapeada e script Genus da sinaleira (uso em lab) |
-| `formal/` | Artefatos FV da sinaleira completa |
 
 Índice completo dos módulos: [INDEX.md](INDEX.md).
 
-Simulação: cada pasta com HDL costuma ter `run.sh` (`xrun -64bit -sv -exit ...`). O ambiente com Xcelium/Genus é do laboratório; o RTL e os testbenches são autocontidos.
+RTL e testbench foram exercitados no laboratório com o simulador da disciplina. Comandos, scripts e netlists da ferramenta ficam fora do repositório.
 
 ## Publicar um circuito por dia
 
@@ -27,10 +25,10 @@ Na pasta `portfolio/`:
 
 ```bash
 ./publish-daily.sh init    # uma vez: README + índice (sem circuitos)
-./publish-daily.sh         # cada dia: 1 pasta combinational/ ou sequential/
+./publish-daily.sh         # cada dia: README + .sv de um circuito (sem run.sh)
 git push origin main       # ou: ./publish-daily.sh push
 ```
 
-Ordem: 12 combinacionais, depois 2 sequenciais (14 commits após o `init`). FSM, protocolos, teoria e templates ficam no disco até você publicar essa fase.
+Ordem: combinacional, sequencial, FSM e protocolos. Síntese e verificação formal não entram.
 
 Data retroativa (opcional): `./publish-daily.sh 2025-11-10T18:00:00-0300`

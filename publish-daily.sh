@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Um commit por dia: 1 pasta em combinational/ ou sequential/
+# Um commit por dia: só README + .sv (sem run.sh, sem netlist, sem formal)
 # Uso:
 #   ./publish-daily.sh init          # 1º commit (README, índice, .gitignore)
 #   ./publish-daily.sh               # próximo circuito (data = agora)
@@ -13,7 +13,8 @@ cd "$ROOT"
 STATE="$ROOT/.publish-state"
 BRANCH="${BRANCH:-main}"
 
-# Ordem didática (combinacional → sequencial)
+# Ordem didática. synthesis/ e formal/ ficam de fora.
+# Não reordene os já publicados: .publish-state aponta o próximo índice.
 MODULES=(
   combinational/sistema_x
   combinational/sistema_y
@@ -29,6 +30,17 @@ MODULES=(
   combinational/arbitro
   sequential/latch_ff_bloqueante
   sequential/contador
+  fsm/semaforo_1
+  fsm/detecta_padrao_serial
+  fsm/sinaleira_cruzamento
+  fsm/semaforo_pedestre
+  fsm/detector_pulsos
+  fsm/sinaleira_completa
+  fsm/encoder_rotativo
+  protocols/codificador_uart
+  protocols/decodificador_uart
+  protocols/dec_i2c
+  protocols/sinaleira2
 )
 
 # Mensagens de commit (uma pasta por vez — parece histórico de estudo, não dump)
@@ -37,16 +49,27 @@ COMMIT_MSG=(
   "Comparador com referência parametrizável"
   "Codificador one-hot de 2 bits"
   "Codificador 3B-4B por tabela"
-  "Testbench de mux2 no Xcelium"
+  "Testbench do multiplexador de 2 entradas"
   "Mux 8:1 estrutural com células MX2"
   "ULA: somador e subtrator com OP"
   "Codificador de paridade par"
   "Verificador de paridade"
   "ROM combinacional com chip select"
   "Contagem de votos (comportamental e portas)"
-  "Árbitro round-robin com prioridade"
+  "Árbitro com prioridade fixa"
   "Experimento latch vs flip-flop bloqueante"
   "Contador síncrono até valor máximo"
+  "Semáforo de uma via"
+  "Detector de padrão serial"
+  "Sinaleira de cruzamento"
+  "Semáforo com pedido de pedestre"
+  "Detector de pulsos em duas entradas"
+  "Sinaleira com tempos e pedestre"
+  "Encoder rotativo em quadratura"
+  "Codificador UART, LSB primeiro"
+  "Decodificador UART"
+  "Decodificador de quadro estilo I2C"
+  "Sinaleira com tempos parametrizados"
 )
 
 if [[ $# -eq 0 ]]; then
@@ -73,8 +96,8 @@ status() {
   echo "Branch: $(git branch --show-current 2>/dev/null || echo '?')"
   echo "Publicados: $n / ${#MODULES[@]} circuitos (+ commit init se existir)"
   if (( n >= ${#MODULES[@]} )); then
-    echo "Fila combinacional/sequencial concluída."
-    echo "Restam no disco (publique depois): fsm/, protocols/, theory/, templates/, synthesis/, formal/"
+    echo "Fila de circuitos concluída."
+    echo "Fora do git de propósito: synthesis/, formal/, run.sh, theory/, templates/"
     return
   fi
   echo "Próximo: ${MODULES[n]}"
@@ -112,7 +135,7 @@ next_module() {
   local idx
   idx=$(cat "$STATE")
   if (( idx >= ${#MODULES[@]} )); then
-    echo "Nada mais na fila combinacional/sequencial. Veja ./publish-daily.sh status"
+    echo "Nada mais na fila. Veja ./publish-daily.sh status"
     exit 0
   fi
   local path="${MODULES[idx]}"
@@ -120,7 +143,18 @@ next_module() {
     echo "Pasta ausente: $path"
     exit 1
   fi
-  git add "$path"
+  shopt -s nullglob
+  local f base added=0
+  for f in "$path"/*.md "$path"/*.sv; do
+    base="$(basename "$f")"
+    [[ "$base" == *mapped* ]] && continue
+    git add -- "$f"
+    added=1
+  done
+  if (( added == 0 )); then
+    echo "Nenhum .sv ou README em $path"
+    exit 1
+  fi
   git diff --cached --quiet && { echo "Nada novo em $path"; exit 1; }
   local msg="${COMMIT_MSG[idx]}"
   commit_at "$date" -m "$msg"
@@ -129,7 +163,7 @@ next_module() {
   if (( idx + 1 < ${#MODULES[@]} )); then
     echo "Próximo dia: ${MODULES[idx + 1]}"
   else
-    echo "Último da fila combinacional/sequencial publicado."
+    echo "Último circuito da fila publicado."
   fi
 }
 
