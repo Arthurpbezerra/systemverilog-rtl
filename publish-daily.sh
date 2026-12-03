@@ -15,13 +15,11 @@ BRANCH="${BRANCH:-main}"
 
 # Ordem didática. synthesis/ e formal/ ficam de fora.
 # Não reordene os já publicados: .publish-state aponta o próximo índice.
+# Fora da fila: sistema_x, sistema_y, mux2_xcelium, meu_primeiro_mux8x1
+# (instanciam células da GPDK045 / citam a .lib).
 MODULES=(
-  combinational/sistema_x
-  combinational/sistema_y
   combinational/codificador_onehot
   combinational/codificador_3b4b
-  combinational/mux2_xcelium
-  combinational/meu_primeiro_mux8x1
   combinational/somador_subtrator
   combinational/codificador_paridade
   combinational/verificador_paridade
@@ -45,12 +43,8 @@ MODULES=(
 
 # Mensagens de commit (uma pasta por vez — parece histórico de estudo, não dump)
 COMMIT_MSG=(
-  "Comparador combinacional: X igual a 4'b1001"
-  "Comparador com referência parametrizável"
   "Codificador one-hot de 2 bits"
   "Codificador 3B-4B por tabela"
-  "Testbench do multiplexador de 2 entradas"
-  "Mux 8:1 estrutural com células MX2"
   "ULA: somador e subtrator com OP"
   "Codificador de paridade par"
   "Verificador de paridade"

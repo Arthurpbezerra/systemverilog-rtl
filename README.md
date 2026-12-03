@@ -4,7 +4,7 @@ Exercícios de **Lógica Digital** em SystemVerilog (combinacional, sequencial, 
 
 Arthur Bezerra — [github.com/Arthurpbezerra](https://github.com/Arthurpbezerra)
 
-Sem PDFs de aula, material do professor, provas ou bibliotecas Cadence/GPDK.
+Sem material de aula, biblioteca do laboratório ou script de ferramenta.
 
 | Pasta | Conteúdo |
 | --- | --- |
