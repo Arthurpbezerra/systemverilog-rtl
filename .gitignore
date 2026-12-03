@@ -25,6 +25,7 @@ fast_vdd1v0_basicCells_hvt.lib
 
 # Publicação gradual (só local)
 .publish-state
+publish-daily.sh
 
 # Sim local
 xrun.history
